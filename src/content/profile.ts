@@ -8,7 +8,7 @@ export const site = {
   name: "Yash Chauhan",
   title: "Yash Chauhan — Software Engineer",
   description:
-    "Yash Chauhan is a Software Engineer in Ahmedabad, India with 4+ years of experience building React web applications and exploring full-stack development and AI-assisted workflows.",
+    "Yash Chauhan is a Software Engineer in Ahmedabad, India with 4+ years of experience building React and MERN applications, and using Cursor and Claude in day-to-day development.",
 };
 
 export const profile = {
@@ -16,12 +16,12 @@ export const profile = {
   role: "Software Engineer",
   experienceYears: "4+",
   location: "Ahmedabad, Gujarat, India",
-  email: "yashchauhanyc99@gmail.com",
+  email: "professionalyashchauhan2001@gmail.com",
   linkedin: "https://www.linkedin.com/in/yash-chauhan-209132229/",
   github: "https://github.com/yash-020903",
   headline: ["Engineering Digital Experiences.", "Exploring What’s Next."],
   intro:
-    "I’m Yash Chauhan, a Software Engineer with 4+ years of experience building meaningful web applications and exploring the future of software development through modern technologies and AI-assisted workflows.",
+    "I’m Yash Chauhan, a Software Engineer with 4+ years of experience building web applications on the MERN stack, and using Cursor and Claude in how I develop.",
 };
 
 /** Marker used for details that still need to be supplied. Search the codebase for "PLACEHOLDER". */

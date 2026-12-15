@@ -25,17 +25,17 @@ export const aiInterests = [
   {
     id: "ai-assisted",
     title: "AI-assisted coding",
-    body: "I regularly use Claude and AI-assisted workflows to build, improve and unblock my work.",
+    body: "At Logixways I use Cursor and Claude to build, improve and unblock work — AI-assisted development is part of the job.",
   },
   {
     id: "prompting",
     title: "Prompt engineering",
-    body: "Learning how to communicate intent clearly — to people and to models — is a skill I’m actively developing.",
+    body: "I write prompts as part of that workflow, so Cursor and Claude get a clear picture of the change I want.",
   },
   {
     id: "fullstack",
     title: "Full-stack development",
-    body: "Building on my frontend foundation toward the MERN stack: Node.js, MongoDB and REST APIs alongside React.",
+    body: "I already work across the MERN stack: React on the frontend, Node.js, Express.js and NestJS on the backend, and MongoDB for data.",
   },
   {
     id: "emerging",

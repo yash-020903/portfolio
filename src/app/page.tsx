@@ -21,7 +21,7 @@ const structuredData = [
     email: `mailto:${profile.email}`,
     sameAs: [profile.linkedin, profile.github],
     address: { "@type": "PostalAddress", addressLocality: "Ahmedabad", addressRegion: "Gujarat", addressCountry: "IN" },
-    knowsAbout: ["React", "JavaScript", "TypeScript", "Node.js", "MongoDB", "Frontend development", "AI-assisted development"],
+    knowsAbout: ["React", "JavaScript", "TypeScript", "Node.js", "Express.js", "NestJS", "MongoDB", "MERN stack", "AI-assisted development"],
   },
   {
     "@context": "https://schema.org",

@@ -9,8 +9,8 @@ export function Skills() {
       id="skills"
       index="03"
       eyebrow="Technology"
-      title="The tools I work with, and what I’m exploring next."
-      lead="Established skills are listed separately from areas I’m still learning, so it’s clear which is which."
+      title="The tools I work with."
+      lead="Frontend, the MERN backend I already ship, and the AI workflows I use on the job."
     >
       <Reveal>
         <SkillsExplorer groups={skillGroups} />

@@ -29,9 +29,9 @@ export const skillGroups: SkillGroup[] = [
   {
     id: "backend",
     label: "Backend",
-    blurb: "Server-side work and connecting interfaces to data.",
+    blurb: "Server-side work I’ve already shipped, including the MERN stack.",
     level: "established",
-    items: ["Node.js", "REST API integration"],
+    items: ["Node.js", "Express.js", "NestJS", "MERN stack", "REST API integration"],
   },
   {
     id: "database",
@@ -48,16 +48,10 @@ export const skillGroups: SkillGroup[] = [
     items: ["GitHub"],
   },
   {
-    id: "exploring",
-    label: "Exploring",
-    blurb: "Areas I’m actively learning — interests, not claimed expertise.",
-    level: "exploring",
-    items: [
-      "MERN stack",
-      "AI",
-      "Prompt engineering",
-      "AI-assisted development",
-      "Modern software engineering",
-    ],
+    id: "ai",
+    label: "AI workflows",
+    blurb: "Part of how I build at Logixways, using Cursor and Claude.",
+    level: "established",
+    items: ["Claude", "Cursor", "Prompt engineering", "AI-assisted development"],
   },
 ];

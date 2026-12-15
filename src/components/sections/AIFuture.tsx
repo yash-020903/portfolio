@@ -8,8 +8,8 @@ export function AIFuture() {
       id="ai"
       index="06"
       eyebrow="AI & what’s next"
-      title="Building with AI, and learning where it leads."
-      lead="These are interests I actively follow and use day to day — not claims of expert status."
+      title="Building with AI on the job."
+      lead="Since joining Logixways I use Cursor and Claude in day-to-day development, including prompt engineering."
       className="overflow-hidden"
     >
       <div className="relative">
