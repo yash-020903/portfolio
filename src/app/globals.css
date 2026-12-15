@@ -1,0 +1,567 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   DESIGN SYSTEM — single source of truth
+   Tokens → Tailwind theme → component classes.
+   Light and dark are designed independently (not inverted).
+   Contrast is verified by `npm run check:contrast`.
+   ========================================================================== */
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ---------- Tokens: shared ---------- */
+:root {
+  /* Radii */
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 22px;
+  --r-xl: 32px;
+  --r-pill: 999px;
+
+  /* Layout */
+  --container: 1240px;
+  --container-narrow: 860px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --space-section: clamp(5.5rem, 11vw, 10rem);
+  --nav-h: 4.25rem;
+
+  /* Type scale (Geist) */
+  --fs-display: clamp(3.4rem, 10vw, 10rem);
+  --fs-h1: clamp(2.6rem, 6.4vw, 5.5rem);
+  --fs-h2: clamp(2.1rem, 4.6vw, 4rem);
+  --fs-h3: clamp(1.35rem, 2.2vw, 1.75rem);
+  --fs-lead: clamp(1.125rem, 1.6vw, 1.375rem);
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-mono: 0.75rem;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur-base: 300ms;
+  --dur-slow: 700ms;
+}
+
+/* ---------- Tokens: light (bright, warm paper, ultramarine accent) ---------- */
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f5f4ef;
+  --surface: #ffffff;
+  --surface-2: #ecebe4;
+  --fg: #0c0d11;
+  --muted: #4d505a;
+  --border: rgb(12 13 17 / 0.12);
+  --border-strong: #767986; /* ≥3:1 on bg — form control boundaries */
+  --accent: #3a35e8;
+  --accent-fg: #ffffff;
+  --accent-soft: rgb(58 53 232 / 0.09);
+  --ring: #3a35e8;
+
+  --danger: #b42318;
+  --shadow-1: 0 1px 2px rgb(12 13 17 / 0.06), 0 1px 1px rgb(12 13 17 / 0.04);
+  --shadow-2: 0 10px 28px -10px rgb(12 13 17 / 0.16), 0 2px 6px rgb(12 13 17 / 0.05);
+  --shadow-3: 0 40px 80px -30px rgb(48 42 170 / 0.32), 0 10px 24px -10px rgb(12 13 17 / 0.1);
+
+  --glow-a: rgb(120 110 255 / 0.3);
+  --glow-b: rgb(255 196 150 / 0.34);
+  --orb-1: #ffffff;
+  --orb-2: #c9ccff;
+  --orb-3: #6a64f2;
+  --orb-4: #1d1a6b;
+  --grid-line: rgb(12 13 17 / 0.06);
+}
+
+/* ---------- Tokens: dark (deep, dimensional, luminous accent) ---------- */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #06070a;
+  --surface: #0e1118;
+  --surface-2: #161a24;
+  --fg: #f2f3f7;
+  --muted: #a4a9ba;
+  --border: rgb(255 255 255 / 0.1);
+  --border-strong: #6a7084;
+  --accent: #a8b0ff;
+  --accent-fg: #06070a;
+  --accent-soft: rgb(168 176 255 / 0.13);
+  --ring: #a8b0ff;
+
+  --danger: #ff9c91;
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.5);
+  --shadow-2: 0 14px 32px -12px rgb(0 0 0 / 0.7), 0 2px 6px rgb(0 0 0 / 0.4);
+  --shadow-3: 0 50px 90px -30px rgb(80 90 255 / 0.28), 0 12px 28px -12px rgb(0 0 0 / 0.8);
+
+  --glow-a: rgb(90 100 255 / 0.26);
+  --glow-b: rgb(255 140 110 / 0.12);
+  --orb-1: #f4f5ff;
+  --orb-2: #8f99ff;
+  --orb-3: #2c2f8f;
+  --orb-4: #05061a;
+  --grid-line: rgb(255 255 255 / 0.05);
+}
+
+/* Without JS (or before the head script runs) follow the OS preference. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --bg: #06070a;
+    --surface: #0e1118;
+    --surface-2: #161a24;
+    --fg: #f2f3f7;
+    --muted: #a4a9ba;
+    --border: rgb(255 255 255 / 0.1);
+    --border-strong: #6a7084;
+    --accent: #a8b0ff;
+    --accent-fg: #06070a;
+    --accent-soft: rgb(168 176 255 / 0.13);
+    --ring: #a8b0ff;
+    --danger: #ff9c91;
+    --shadow-1: 0 1px 2px rgb(0 0 0 / 0.5);
+    --shadow-2: 0 14px 32px -12px rgb(0 0 0 / 0.7), 0 2px 6px rgb(0 0 0 / 0.4);
+    --shadow-3: 0 50px 90px -30px rgb(80 90 255 / 0.28), 0 12px 28px -12px rgb(0 0 0 / 0.8);
+    --glow-a: rgb(90 100 255 / 0.26);
+    --glow-b: rgb(255 140 110 / 0.12);
+    --orb-1: #f4f5ff;
+    --orb-2: #8f99ff;
+    --orb-3: #2c2f8f;
+    --orb-4: #05061a;
+    --grid-line: rgb(255 255 255 / 0.05);
+  }
+}
+
+/* ---------- Tailwind theme bridge ---------- */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --radius-sm: var(--r-sm);
+  --radius-md: var(--r-md);
+  --radius-lg: var(--r-lg);
+  --radius-xl: var(--r-xl);
+
+  --shadow-card: var(--shadow-2);
+  --shadow-float: var(--shadow-3);
+
+  --ease-out-expo: var(--ease);
+}
+
+/* ---------- Base ---------- */
+html {
+  scroll-behavior: smooth; /* native — scrolling is never hijacked */
+  scroll-padding-top: calc(var(--nav-h) + 1rem);
+  -webkit-text-size-adjust: 100%;
+  background: var(--bg);
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  font-feature-settings: "ss01", "cv11";
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+/* Focus — always visible, theme-aware */
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+  border-radius: var(--r-sm);
+}
+
+/* Smooth theme change (class is added only while switching) */
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition:
+    background-color var(--dur-base) ease,
+    color var(--dur-base) ease,
+    border-color var(--dur-base) ease,
+    box-shadow var(--dur-base) ease,
+    fill var(--dur-base) ease !important;
+}
+
+/* ---------- Layout primitives ---------- */
+.container-x {
+  width: 100%;
+  max-width: calc(var(--container) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.container-narrow {
+  max-width: calc(var(--container-narrow) + var(--gutter) * 2);
+}
+.section-y {
+  padding-block: var(--space-section);
+}
+
+/* ---------- Typography ---------- */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.display {
+  font-size: var(--fs-display);
+  line-height: 0.86;
+  letter-spacing: -0.055em;
+  font-weight: 600;
+}
+.h1 {
+  font-size: var(--fs-h1);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+  text-wrap: balance;
+}
+.h2 {
+  font-size: var(--fs-h2);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+  text-wrap: balance;
+}
+.h3 {
+  font-size: var(--fs-h3);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+.lead {
+  font-size: var(--fs-lead);
+  line-height: 1.5;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.prose-muted {
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3rem; /* touch-friendly */
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--r-pill);
+  font-weight: 550;
+  font-size: 0.95rem;
+  letter-spacing: -0.01em;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    transform var(--dur-base) var(--ease),
+    background-color var(--dur-base) ease,
+    border-color var(--dur-base) ease,
+    box-shadow var(--dur-base) ease;
+}
+.btn:active {
+  transform: scale(0.98);
+}
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-fg);
+  box-shadow: var(--shadow-2);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-3);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--fg);
+  border-color: var(--border-strong);
+}
+.btn-ghost:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+.btn .btn-icon {
+  transition: transform var(--dur-base) var(--ease);
+}
+.btn:hover .btn-icon {
+  transform: translateX(3px);
+}
+
+/* ---------- Surfaces / cards ---------- */
+.card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-1);
+  transition:
+    transform var(--dur-base) var(--ease),
+    box-shadow var(--dur-base) ease,
+    border-color var(--dur-base) ease;
+}
+.card-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-3);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+}
+.surface-2 {
+  background: var(--surface-2);
+}
+/* Cursor-following highlight (set by <Spotlight>) */
+.spotlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    380px circle at var(--mx, 50%) var(--my, 50%),
+    var(--accent-soft),
+    transparent 65%
+  );
+  transition: opacity var(--dur-base) ease;
+}
+@media (hover: hover) {
+  .spotlight:hover::after {
+    opacity: 1;
+  }
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: var(--fs-small);
+  color: var(--fg);
+}
+.chip-dashed {
+  border-style: dashed;
+  border-color: var(--border-strong);
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  letter-spacing: 0.04em;
+}
+
+/* ---------- Forms ---------- */
+.field-label {
+  display: block;
+  font-size: var(--fs-small);
+  font-weight: 550;
+  margin-bottom: 0.4rem;
+}
+.input {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.75rem 1rem;
+  background: var(--surface);
+  color: var(--fg);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-md);
+  font: inherit;
+  transition:
+    border-color var(--dur-fast) ease,
+    box-shadow var(--dur-fast) ease;
+}
+.input::placeholder {
+  color: var(--muted);
+  opacity: 0.8;
+}
+.input:hover {
+  border-color: var(--fg);
+}
+.input:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-color: var(--ring);
+}
+.input[aria-invalid="true"] {
+  border-color: var(--danger, #b42318);
+}
+/* ---------- Decorative backdrops ---------- */
+.bg-grid {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 72%);
+}
+.glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  pointer-events: none;
+}
+
+/* ---------- Static hero orb (the no-JS / no-WebGL / loading visual) ---------- */
+.orb {
+  position: relative;
+  width: min(100%, 34rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 24%, var(--orb-1) 0 7%, transparent 24%),
+    radial-gradient(circle at 68% 76%, var(--orb-2) 0 4%, transparent 30%),
+    conic-gradient(
+      from 210deg at 50% 50%,
+      var(--orb-4),
+      var(--orb-3),
+      var(--orb-2),
+      var(--orb-1),
+      var(--orb-2),
+      var(--orb-3),
+      var(--orb-4)
+    );
+  box-shadow:
+    inset -2.2rem -2.6rem 4rem rgb(0 0 0 / 0.38),
+    inset 1.6rem 1.8rem 3rem rgb(255 255 255 / 0.28),
+    var(--shadow-3);
+  animation: orb-float 9s ease-in-out infinite;
+}
+.orb::before,
+.orb::after {
+  content: "";
+  position: absolute;
+  inset: -9%;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  opacity: 0.55;
+  transform: rotateX(72deg) rotateZ(-12deg);
+}
+.orb::after {
+  inset: -18%;
+  opacity: 0.3;
+  transform: rotateX(72deg) rotateZ(24deg);
+}
+@keyframes orb-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(4deg);
+  }
+}
+
+/* ---------- Scroll reveal (content is visible without JS) ---------- */
+.js .reveal {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition:
+    opacity var(--dur-slow) var(--ease) var(--reveal-delay, 0ms),
+    transform var(--dur-slow) var(--ease) var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+.js .reveal[data-in="true"] {
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+}
+/* Word-by-word headline transition */
+.split .w {
+  display: inline-block;
+  overflow: clip;
+  vertical-align: top;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+.split .w > span {
+  display: inline-block;
+}
+.js .split .w > span {
+  transform: translate3d(0, 110%, 0);
+  transition: transform 0.9s var(--ease) calc(var(--i, 0) * 45ms + var(--reveal-delay, 0ms));
+}
+.js .split[data-in="true"] .w > span {
+  transform: none;
+}
+
+/* Above-the-fold entrance: pure CSS, independent of hydration */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+}
+@keyframes word-in {
+  from {
+    transform: translate3d(0, 110%, 0);
+  }
+}
+.js .reveal-eager {
+  animation: rise-in 0.8s var(--ease) var(--reveal-delay, 0ms) both;
+}
+.js .split-eager .w > span {
+  transform: none;
+  transition: none;
+  animation: word-in 0.9s var(--ease) calc(var(--i, 0) * 45ms + var(--reveal-delay, 0ms)) both;
+}
+
+/* Timeline progress line */
+.timeline-line {
+  transform-origin: top;
+  transform: scaleY(var(--progress, 1));
+}
+
+/* ---------- Reduced motion: everything is simply present ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .js .reveal,
+  .js .split .w > span {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Utility ---------- */
+.sr-only-focusable:not(:focus):not(:focus-within) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.hairline {
+  height: 1px;
+  background: var(--border);
+}
