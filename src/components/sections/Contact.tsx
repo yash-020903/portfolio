@@ -20,7 +20,7 @@ export function Contact() {
       title="Let’s build something worth shipping."
       lead="Hiring, collaborating, or just saying hello — I’d be glad to hear from you."
     >
-      <div className="grid gap-10 lg:grid-cols-12">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-12">
         <Reveal className="lg:col-span-5">
           <ul className="space-y-3">
             {links.map(({ label, value, href, Icon, external }) => (

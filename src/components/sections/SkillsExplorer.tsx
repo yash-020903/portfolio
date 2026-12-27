@@ -24,7 +24,7 @@ export function SkillsExplorer({ groups }: { groups: SkillGroup[] }) {
   };
 
   return (
-    <div className="grid gap-8 lg:grid-cols-12">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-12">
       <div
         role="tablist"
         aria-label="Skill groups"

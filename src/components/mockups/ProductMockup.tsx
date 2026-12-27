@@ -227,8 +227,74 @@ function Performance() {
   );
 }
 
+function Social() {
+  return (
+    <div className="grid h-full grid-cols-5 gap-3">
+      <div className="col-span-2 flex flex-col items-center gap-2 rounded-md border border-border p-2">
+        <div className="grid w-full flex-1 place-items-center rounded bg-surface-2">
+          <div className="size-10 rounded-full bg-accent-soft" />
+        </div>
+        {line("60%")}
+        <div className="flex gap-2">
+          <div className="size-5 rounded-full border border-border-strong" />
+          <div className={`size-5 rounded-full ${"bg-accent"}`} />
+        </div>
+      </div>
+      <div className="col-span-3 flex flex-col gap-2">
+        <div className="flex items-center justify-between rounded-md border border-border p-2">
+          {line("35%")}
+          <div className="flex items-center gap-1.5">
+            <div className="size-3.5 rounded-full bg-accent" />
+            <div className="h-1.5 w-6 rounded-full bg-accent-soft" />
+          </div>
+        </div>
+        {[0, 1].map((i) => (
+          <div key={i} className="flex flex-1 items-center gap-2 rounded-md border border-border p-2">
+            <div className="grid aspect-video h-full place-items-center rounded bg-surface-2">
+              <div className="size-0 border-y-[5px] border-l-[8px] border-y-transparent border-l-border-strong" />
+            </div>
+            <div className="flex-1 space-y-1.5">
+              {line("70%")}
+              {line("45%")}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function Chat() {
+  return (
+    <div className="grid h-full grid-cols-5 gap-3">
+      <div className="col-span-2 flex flex-col gap-1.5 rounded-md border border-border p-2">
+        {[0, 1, 2, 3, 4].map((i) => (
+          <div key={i} className={`flex items-center gap-2 rounded p-1.5 ${i === 1 ? "bg-accent-soft" : ""}`}>
+            <div className="size-4 shrink-0 rounded-full bg-border-strong/40" />
+            {line("65%")}
+          </div>
+        ))}
+      </div>
+      <div className="col-span-3 flex flex-col gap-2 rounded-md border border-border p-2">
+        <div className="flex-1 space-y-2">
+          <div className="h-5 w-3/5 rounded-lg bg-surface-2" />
+          <div className="ml-auto h-5 w-1/2 rounded-lg bg-accent-soft" />
+          <div className="h-5 w-2/3 rounded-lg bg-surface-2" />
+          <div className="ml-auto h-5 w-2/5 rounded-lg bg-accent" />
+        </div>
+        <div className="flex items-center gap-2 rounded-md border border-border-strong px-2 py-1.5">
+          {line("50%")}
+          <div className={`ml-auto size-4 ${accentBlock}`} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 const variants: Record<MockupVariant, () => ReactNode> = {
   performance: Performance,
+  social: Social,
+  chat: Chat,
   bidding: Bidding,
   booking: Booking,
   learning: Learning,

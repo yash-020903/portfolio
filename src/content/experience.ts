@@ -24,7 +24,7 @@ export const experience: ExperienceItem[] = [
     start: "2025-09-08",
     end: null,
     current: true,
-    note: "Joined on 8 September 2025. Developing OneTeam, a multi-organisation workforce platform, across the web dashboard and backend. The platform supports community and function management, employee engagement, integrations and performance workflows.",
+    note: "Joined on 8 September 2025. Developing OneTeam, a multi-organisation workforce platform, across the web dashboard and the Node.js and Express.js backend (MySQL with Knex.js, MongoDB and Redis). The platform supports community and function management, employee engagement, integrations and performance workflows.",
   },
   {
     id: "vidhan-employment",

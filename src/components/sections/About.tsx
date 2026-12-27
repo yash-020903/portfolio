@@ -30,8 +30,8 @@ export function About() {
             <p className="prose-muted">
               I started as an intern in December 2021 and grew into a Senior React JS Developer role, working on web
               products across bidding, appointments, learning and certification, events, reporting and point-of-sale.
-              In September 2025 I joined Logixways Solutions, where I work on the product and use Cursor and Claude
-              in day-to-day development.
+              In September 2025 I joined Logixways Solutions, where I build the product AI-first: Cursor
+              at the start, now Claude, writing the code while I direct, review and ship it.
             </p>
           </Reveal>
           <Reveal delay={140}>

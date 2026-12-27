@@ -25,17 +25,17 @@ export const aiInterests = [
   {
     id: "ai-assisted",
     title: "AI-assisted coding",
-    body: "At Logixways I use Cursor and Claude to build, improve and unblock work — AI-assisted development is part of the job.",
+    body: "Since joining Logixways I build AI-first, with Cursor and now Claude writing the code. Claude drafts tickets, implements the ones I assign and generates the pull requests that I review. It also supports QA and release.",
   },
   {
     id: "prompting",
     title: "Prompt engineering",
-    body: "I write prompts as part of that workflow, so Cursor and Claude get a clear picture of the change I want.",
+    body: "Clear prompts and well-written tickets are what make that workflow reliable, so I treat them as engineering work: precise scope, context and acceptance criteria.",
   },
   {
     id: "fullstack",
     title: "Full-stack development",
-    body: "I already work across the MERN stack: React on the frontend, Node.js, Express.js and NestJS on the backend, and MongoDB for data.",
+    body: "I work across the stack: React on the frontend, Node.js with Express.js and NestJS on the backend, and MySQL (with Knex.js), MongoDB and Redis for data.",
   },
   {
     id: "emerging",

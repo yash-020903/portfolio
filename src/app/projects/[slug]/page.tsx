@@ -124,13 +124,17 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
                 </ul>
               </Block>
               <Block title="User roles" confirm={needs("roles")}>
-                <ul className="flex flex-wrap gap-2.5">
-                  {project.roles.map((r) => (
-                    <li key={r} className="chip !px-4 !py-2 text-base">
-                      {r}
-                    </li>
-                  ))}
-                </ul>
+                {project.roles.length ? (
+                  <ul className="flex flex-wrap gap-2.5">
+                    {project.roles.map((r) => (
+                      <li key={r} className="chip !px-4 !py-2 text-base">
+                        {r}
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="chip chip-dashed">User roles for this project — to be added</p>
+                )}
               </Block>
               <Block title="Key features" confirm={needs("features")}>
                 <ul className="grid gap-2">

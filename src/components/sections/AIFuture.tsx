@@ -9,7 +9,7 @@ export function AIFuture() {
       index="06"
       eyebrow="AI & what’s next"
       title="Building with AI on the job."
-      lead="Since joining Logixways I use Cursor and Claude in day-to-day development, including prompt engineering."
+      lead="Since joining Logixways I build AI-first: first with Cursor, now with Claude. The AI writes the code; I direct it, review it and ship it."
       className="overflow-hidden"
     >
       <div className="relative">
