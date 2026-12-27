@@ -12,7 +12,7 @@ export function Projects() {
       id="projects"
       index="04"
       eyebrow="Featured projects"
-      title="Seven products, each with its own case study."
+      title="Products and case studies."
       lead="Real-world web applications I’ve worked on. Visuals are representative illustrations — not screenshots."
     >
       <ul className="grid gap-6 md:grid-cols-2 md:gap-8">

@@ -190,7 +190,45 @@ function PosCashier() {
   );
 }
 
+function Performance() {
+  return (
+    <div className="grid h-full grid-cols-5 gap-3">
+      <div className="col-span-1 space-y-3 rounded-md border border-border p-2">
+        {[0, 1, 2, 3].map((i) => (
+          <div key={i} className={`rounded p-1 ${i === 1 ? "bg-accent-soft" : ""}`}>
+            {line("85%")}
+          </div>
+        ))}
+      </div>
+      <div className="col-span-4 flex flex-col gap-2 rounded-md border border-border p-3">
+        <div className="flex items-center justify-between gap-3">
+          {line("45%")}
+          <div className={`h-4 w-10 ${accentBlock}`} />
+        </div>
+        <div className="grid grid-cols-3 gap-2">
+          {[0, 1, 2].map((i) => (
+            <div key={i} className="space-y-2 rounded-md border border-border p-2">
+              {line("75%")}
+              <div className={`h-3 w-1/2 ${i === 1 ? "bg-accent" : "bg-accent-soft"} rounded`} />
+            </div>
+          ))}
+        </div>
+        <div className="flex-1 space-y-2 rounded-md border border-border p-2">
+          {[0, 1, 2, 3].map((i) => (
+            <div key={i} className="flex items-center gap-2 border-b border-border pb-2">
+              <div className="size-4 rounded-full bg-accent-soft" />
+              {line("45%")}
+              <div className="ml-auto h-2 w-8 rounded-full bg-accent-soft" />
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 const variants: Record<MockupVariant, () => ReactNode> = {
+  performance: Performance,
   bidding: Bidding,
   booking: Booking,
   learning: Learning,

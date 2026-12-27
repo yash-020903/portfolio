@@ -24,7 +24,7 @@ export const experience: ExperienceItem[] = [
     start: "2025-09-08",
     end: null,
     current: true,
-    note: "Joined on 8 September 2025. Working on OneTeam, a product for large hotels that their employees use day to day.",
+    note: "Joined on 8 September 2025. Developing OneTeam, a multi-organisation workforce platform, across the web dashboard and backend. The platform supports community and function management, employee engagement, integrations and performance workflows.",
   },
   {
     id: "vidhan-employment",

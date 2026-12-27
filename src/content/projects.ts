@@ -18,7 +18,8 @@ export type MockupVariant =
   | "reporting"
   | "events"
   | "posAdmin"
-  | "posCashier";
+  | "posCashier"
+  | "performance";
 
 export type ConfirmField = "functionality" | "roles" | "features" | "technologies" | "contribution";
 
@@ -43,8 +44,42 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "open-bit-arena",
+    slug: "oneteam",
     index: "01",
+    name: "OneTeam",
+    descriptor: "Multi-organisation workforce and employee engagement platform",
+    category: "Workforce management",
+    overview:
+      "OneTeam brings workforce administration and employee engagement into one platform. Organisations manage their structure and settings, while employees use community workspaces to connect, access information and participate in workplace activities.",
+    purpose:
+      "Support organisations with multiple communities and functions by connecting central administration with the day-to-day employee experience.",
+    functionality: [
+      "Switch between organisations and access community workspaces",
+      "Manage communities, functions, employees and administrator roles",
+      "Share updates, communicate with colleagues and recognise contributions",
+      "Access learning, documents, events, calendars and forms",
+      "Configure performance evaluations and review feedback",
+      "Manage integrations and synchronise external users, communities and functions",
+    ],
+    roles: ["Employee", "Manager", "Organisation administrator"],
+    features: [
+      "Organisation and community management",
+      "Function structures and permission-based administration",
+      "Employee feeds, chat and recognition",
+      "Learning, onboarding and workplace resources",
+      "Performance reviews, competencies and ratings",
+      "Integration configuration, imports and sync logs",
+      "Analytics and reporting",
+    ],
+    technologies: ["React", "TypeScript", "JavaScript", "Redux", "API integration"],
+    contribution:
+      "Worked as a Full Stack Developer on OneTeam, contributing to the web dashboard and backend functionality. The platform includes employee and administration experiences, with workflows for organisational structure, community management and integrations.",
+    mockup: "performance",
+    toConfirm: [],
+  },
+  {
+    slug: "open-bit-arena",
+    index: "02",
     name: "Open Bit Arena",
     descriptor: "Car bidding platform",
     category: "Marketplace",
@@ -61,7 +96,7 @@ export const projects: Project[] = [
   },
   {
     slug: "barber-app",
-    index: "02",
+    index: "03",
     name: "Barber App",
     descriptor: "Salon appointment platform",
     category: "Booking",
@@ -78,7 +113,7 @@ export const projects: Project[] = [
   },
   {
     slug: "fig-app",
-    index: "03",
+    index: "04",
     name: "Fig App",
     descriptor: "Learning management and certification platform",
     category: "Education",
@@ -95,7 +130,7 @@ export const projects: Project[] = [
   },
   {
     slug: "green-onion",
-    index: "04",
+    index: "05",
     name: "Green Onion",
     descriptor: "Product management and reporting",
     category: "Operations",
@@ -112,7 +147,7 @@ export const projects: Project[] = [
   },
   {
     slug: "fig-events",
-    index: "05",
+    index: "06",
     name: "Fig Events",
     descriptor: "Conference and exhibitor management",
     category: "Events",
@@ -129,7 +164,7 @@ export const projects: Project[] = [
   },
   {
     slug: "pos-admin",
-    index: "06",
+    index: "07",
     name: "POS Admin",
     descriptor: "School meal administration",
     category: "Point of sale",
@@ -145,7 +180,7 @@ export const projects: Project[] = [
   },
   {
     slug: "pos-cashier",
-    index: "07",
+    index: "08",
     name: "POS Cashier",
     descriptor: "Meal serving and transaction management",
     category: "Point of sale",
